@@ -3,19 +3,29 @@
 #include "MyRand.h"
 
 class Student {
-public:
+
 	int quality;
 	int points;
 	std::string surname;
 	std::string name;
 
-	Student();
+public:
+
+	Student() = default;
 
 	Student(int q, std::string& studName);
+
+	std::string getName();
+
+	std::string getSurName();
+
+	int getPoints();
+
+	void addPoint();
 
 	std::vector<double> SolveTask(QuadrEq& Task);
 
 	Mail SendMail(const QuadrEq& task, const std::vector<double>& roots);
 
-	~Student();
+	~Student() = default;
 };

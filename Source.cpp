@@ -14,7 +14,9 @@ std::vector<std::string> ReadTxt(std::string& filename) {
 
 	std::string line;
 	while (std::getline(File, line)) {
-		lines.push_back(line);
+		if (line.size() != 0) {
+			lines.push_back(line);
+		}
 	}
 	return lines;
 }

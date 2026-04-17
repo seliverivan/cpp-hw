@@ -1,7 +1,5 @@
 #include "Mail.h"
 
-Mail::Mail() = default;
-
 Mail::Mail(const QuadrEq& t, const std::vector<double>& r, std::string& sn, std::string& n) {
 
 	task = t;
@@ -11,4 +9,18 @@ Mail::Mail(const QuadrEq& t, const std::vector<double>& r, std::string& sn, std:
 
 }
 
-Mail::~Mail() = default;
+std::vector<double> Mail::getRoots() {
+	return roots;
+};
+
+QuadrEq Mail::getTask() {
+	return task;
+};
+
+std::string Mail::getName() {
+	return name;
+};
+
+std::string Mail::getSurname() {
+	return surname;
+};

@@ -1,8 +1,6 @@
 #include "Teacher.h"
 #include <iostream>
 
-Teacher::Teacher() = default;
-
 Teacher::Teacher(std::vector<std::string>& StudLines) {
 
 	std::uniform_int_distribution<> distrib(0, 2);
@@ -26,8 +24,8 @@ void Teacher::giveTasks(QuadrEq& task) {
 
 int Teacher::findSt(std::string& n, std::string& sn) {
 	int i = 0;
-	while (i < Group.size() && (Group[i].name != n || Group[i].surname != sn)) {
-		i++;
+	while (i < Group.size() && (Group[i].getName() != n || Group[i].getSurName() != sn)) {
+		++i;
 	}
 	if (i < Group.size()) {
 		return i;
@@ -40,10 +38,12 @@ int Teacher::findSt(std::string& n, std::string& sn) {
 void Teacher::checkMailBox() {
 
 	for (auto& mail : MailBox) {
-		if (mail.roots == mail.task.solveEq()) {
-			int i = findSt(mail.name, mail.surname);
+		if (mail.getRoots() == mail.getTask().solveEq()) {
+			std::string n = mail.getName();
+			std::string sn = mail.getSurname();
+			int i = findSt(n , sn);
 			if (i != -1) {
-				Group[i].points++;
+				Group[i].addPoint();
 			}
 		}
 	}
@@ -52,8 +52,6 @@ void Teacher::checkMailBox() {
 
 void Teacher::printTable() {
 	for (int i = 0; i < Group.size(); i++) {
-		std::cout << Group[i].surname << " " << Group[i].name << " " << Group[i].points << "\n";
+		std::cout << Group[i].getSurName() << " " << Group[i].getName() << " " << Group[i].getPoints() << "\n";
 	}
 }
-
-Teacher::~Teacher() = default;

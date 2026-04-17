@@ -4,17 +4,18 @@
 #include <string>
 
 class QuadrEq {
-public:
 
 	double a;
 	double b;
 	double c;
 
-	QuadrEq();
+public:
+
+	QuadrEq() = default;
 
 	QuadrEq(std::string& coef);
 
 	std::vector<double> solveEq();
 
-	~QuadrEq();
+	~QuadrEq() = default;
 };

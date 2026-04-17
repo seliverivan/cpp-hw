@@ -1,7 +1,5 @@
 #include "QuadrEq.h"
 
-QuadrEq::QuadrEq() = default;
-
 QuadrEq::QuadrEq(std::string& coef) {
 
 	int firstSpace = coef.find(" ", 0);
@@ -30,5 +28,3 @@ std::vector<double> QuadrEq::solveEq() {
 	}
 	return roots;
 }
-
-QuadrEq::~QuadrEq() = default;

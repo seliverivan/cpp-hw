@@ -2,16 +2,25 @@
 #include "QuadrEq.h"
 
 class Mail {
-public:
 
 	QuadrEq task;
 	std::vector<double> roots;
 	std::string surname;
 	std::string name;
 
-	Mail();
+public:
+
+	Mail() = default;
 
 	Mail(const QuadrEq& t, const std::vector<double>& r, std::string& sn, std::string& n);
 
-	~Mail();
+	std::vector<double> getRoots();
+
+	QuadrEq getTask();
+
+	std::string getName();
+
+	std::string getSurname();
+
+	~Mail() = default;
 };

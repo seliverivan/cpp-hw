@@ -128,7 +128,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Mail.cpp" />
-    <ClCompile Include="MyRand.cpp" />
     <ClCompile Include="QuadrEq.cpp" />
     <ClCompile Include="Source.cpp" />
     <ClCompile Include="Student.cpp" />

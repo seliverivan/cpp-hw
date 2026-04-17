@@ -3,11 +3,13 @@
 
 
 class Teacher {
-public:
+
 	std::vector<Mail> MailBox;
 	std::vector<Student> Group;
 
-	Teacher();
+public:
+
+	Teacher() = default;
 
 	Teacher(std::vector<std::string>& StudLines);
 
@@ -21,5 +23,5 @@ public:
 
 	void printTable();
 
-	~Teacher();
+	~Teacher() = default;
 };

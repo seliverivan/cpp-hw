@@ -1,8 +1,5 @@
 #include "Student.h"
-#include "MyRand.h"
 #include <clocale> 
-
-Student::Student() = default;
 
 Student::Student(int q, std::string& studName) {
 
@@ -12,6 +9,22 @@ Student::Student(int q, std::string& studName) {
 	surname = studName.substr(firstSpace + 1);
 	quality = q;
 	points = 0;
+}
+
+std::string Student::getName() {
+	return name;
+}
+
+std::string Student::getSurName() {
+	return surname;
+}
+
+int Student::getPoints() {
+	return points;
+}
+
+void Student::addPoint() {
+	++points;
 }
 
 std::vector<double> Student::SolveTask(QuadrEq& Task) {
@@ -40,4 +53,3 @@ Mail Student::SendMail(const QuadrEq& task, const std::vector<double>& roots) {
 	return Mail(task, roots, surname, name);
 }
 
-Student::~Student() = default;
