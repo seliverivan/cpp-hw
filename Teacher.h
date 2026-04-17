@@ -3,7 +3,7 @@
 
 
 class Teacher {
-
+private:
 	std::vector<Mail> MailBox;
 	std::vector<Student> Group;
 

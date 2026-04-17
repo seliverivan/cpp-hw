@@ -4,7 +4,7 @@
 #include <string>
 
 class QuadrEq {
-
+private:
 	double a;
 	double b;
 	double c;

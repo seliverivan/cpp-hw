@@ -3,7 +3,7 @@
 #include "MyRand.h"
 
 class Student {
-
+private:
 	int quality;
 	int points;
 	std::string surname;

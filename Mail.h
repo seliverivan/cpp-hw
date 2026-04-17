@@ -2,7 +2,7 @@
 #include "QuadrEq.h"
 
 class Mail {
-
+private:
 	QuadrEq task;
 	std::vector<double> roots;
 	std::string surname;
