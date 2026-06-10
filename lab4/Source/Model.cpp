@@ -7,11 +7,13 @@
 #include "BonusBlock.h"
 #include "FallingBonus.h"
 #include "MyRand.h"
+#include "BonusFactory.h"
+#include "Constants.h"
 #include <algorithm>
 #include <iostream>
 
 Model::Model(double w, double h, int difficulty)
-    : width(w), height(h), ball(), platform(w / 2 - 60, h - 40, 120, 20, 500.0), score(0), misses(0), gameOver(false),
+    : width(w), height(h), ball(), platform(w / 2 - PLATFORM_OFFSET_X_FROM_CENTER, h - PLATFORM_OFFSET_Y_FROM_BOTTOM, PLATFORM_INIT_WIDTH, PLATFORM_INIT_HEIGHT, PLATFORM_INIT_SPEED), score(0), misses(0), gameOver(false),
     oneTimeFloorAvailable(false), randomTrajTimer(-1.0)
 {
     Vec2 stickCenter(platform.getRect().getX() + platform.getRect().getWidth() / 2, 0);
@@ -22,15 +24,15 @@ Model::Model(double w, double h, int difficulty)
 void Model::createLevel(int difficulty) {
     int rows, cols;
     switch (difficulty) {
-    case 1: rows = 3; cols = 6; break;   // легкий Ц 18 блоков
-    case 2: rows = 5; cols = 8; break;   // средний Ц 40 блоков
-    case 3: rows = 7; cols = 10; break;  // сложный Ц 70 блоков
-    default: rows = 5; cols = 8;
+    case 1: rows = EASY_ROWS; cols = EASY_COLS; break;   // легкий Ц 18 блоков
+    case 2: rows = NORMAL_ROWS; cols = NORMAL_COLS; break;   // средний Ц 40 блоков
+    case 3: rows = HARD_ROWS; cols = HARD_COLS; break;  // сложный Ц 70 блоков
+    default: rows = NORMAL_ROWS; cols = NORMAL_COLS;
     }
     double brickW = width / (cols + 1);
-    double brickH = 20;
+    double brickH = BLOCK_HEIGHT;
     double startX = (width - cols * brickW) / 2;
-    double startY = 50;
+    double startY = BLOCKS_START_Y;
     int bonusCount = static_cast<int>(BonusType::BonusCount);
     std::uniform_int_distribution<> bonusdistrib(0, bonusCount - 1);
 
@@ -80,77 +82,35 @@ void Model::movePlatformRight(double dt) {
 }
 
 void Model::launchBall() {
-    if (ball.sticky) {
-        ball.launch(Vec2(150.0, -300.0));
-        ball.sticky = false;              
+    if (ball.isSticky()) {
+        ball.launch(BALL_DEFAULT_LAUNCH_VEL);
+        ball.setSticky(false);
     }
 }
 
 void Model::resetBallToPlatform() {
-    ball.sticky = true;
-    ball.active = true;
+    ball.setSticky(true); 
+    ball.setActive(true);
     ball.setVel(Vec2(0, 0));
     Vec2 stickCenter(platform.getRect().getX() + platform.getRect().getWidth() / 2, 0);
     ball.stickTo(stickCenter, platform.getRect().getY());
 }
 
 void Model::spawnBonus(const Vec2& pos, BonusType type) {
-    bonuses.emplace_back(pos, type);
-}
-
-void Model::applyBonus(BonusType type) {
-    std::uniform_int_distribution<> timedistrib(2000, 5000);
-    switch (type) {
-    case BonusType::PlatformSizeUp:
-        platform.resize(platform.getRect().getWidth() * 1.2);
-        break;
-    case BonusType::PlatformSizeDown:
-        platform.resize(platform.getRect().getWidth() * 0.8);
-        break;
-    case BonusType::BallSpeedUp:
-    {
-        Vec2 v = ball.getVel();
-        v = v * 1.2;
-        double maxSpd = 800.0;
-        if (v.length() > maxSpd) {
-            v = v * (maxSpd / v.length());
-        }
-        ball.setVel(v);
-        break;
-    }
-    case BonusType::BallSpeedDown:
-    {
-        Vec2 v = ball.getVel();
-        v = v * 0.8;
-        double minSpd = 100.0;
-        if (v.length() < minSpd && v.length() > 0) {
-            v = v * (minSpd / v.length());
-        }
-        ball.setVel(v);
-        break;
-    }
-    case BonusType::Sticky:
-        ball.sticky = true;
-        break;
-    case BonusType::OneTimeFloor:
-        oneTimeFloorAvailable = true;
-        break;
-    case BonusType::RandomTrajectory:
-        randomTrajTimer = timedistrib(MyRand::gener) / 1000.0; // 2-5 сек
-        break;
-    default: break;
+    auto bonus = BonusFactory::createBonus(type, pos);
+    if (bonus) {
+        bonuses.push_back(std::move(bonus));
     }
 }
 
 void Model::updateBonuses(double dt) {
 
     for (auto& bonus : bonuses) {
-        bonus.update(dt);
+        bonus->update(dt);
     }
-
     auto it = bonuses.begin();
     while (it != bonuses.end()) {
-        if (!it->isActive() || it->getRect().getY() > height) {
+        if (!(*it)->isActive() || (*it)->getRect().getY() > height) {
             it = bonuses.erase(it);
         }
         else {
@@ -162,12 +122,12 @@ void Model::updateBonuses(double dt) {
 void Model::checkBonusesCollision() {
     const Rect& platformRect = platform.getRect();
     for (auto& bonus : bonuses) {
-        if (!bonus.isActive()) {
+        if (!bonus->isActive()) {
             continue;
         }
-        if (platformRect.intersects(bonus.getRect())) {
-            applyBonus(bonus.getType());
-            bonus.deactivate();
+        if (platformRect.intersects(bonus->getRect())) {
+            bonus->activate(*this);
+            bonus->deactivate();
         }
     }
 }
@@ -206,7 +166,7 @@ void Model::checkBallPlatformCollision() {
     if (dist2 < r * r) {
         Vec2 vel = ball.getVel();
         double hitPos = (ballPos.getX() - pad.getX()) / pad.getWidth();
-        double angle = (hitPos - 0.5) * 1.2;
+        double angle = (hitPos - 0.5) * PLATFORM_ANGLE_FACTOR;
         double speed = vel.length();
         double newAngle = -M_PI / 2 + angle;
 
@@ -273,14 +233,14 @@ void Model::checkBallBlockCollision() {
 void Model::update(double dt) {
     if (gameOver) return;
 
-    if (ball.sticky) {
+    if (ball.isSticky()) {
         Vec2 center(platform.getRect().getX() + platform.getRect().getWidth() / 2, 0);
         ball.stickTo(center, platform.getRect().getY());
         return;
     }
 
     //проверка учащена, дл€ избежани€ пролеотв сквозь
-    const int SUBSTEPS = 4;        
+    const int SUBSTEPS = PHYSICS_SUBSTEPS;
     double subDt = dt / SUBSTEPS; 
 
     for (int i = 0; i < SUBSTEPS; ++i) {
@@ -296,7 +256,7 @@ void Model::update(double dt) {
         }
         else {
             misses++;
-            if (misses >= 3) {
+            if (misses >= MAX_MISSES) {
                 gameOver = true;
             }
             else {
@@ -310,9 +270,9 @@ void Model::update(double dt) {
         randomTrajTimer -= dt;           
         if (randomTrajTimer <= 0) {
             double speed = ball.getVel().length();
-            if (speed < 50.0) speed = 200.0; 
+            if (speed < MIN_SPEED_FOR_RANDOM_TRAJ) speed = DEFAULT_SPEED_FOR_RANDOM_TRAJ;
 
-            std::uniform_real_distribution<double> angleDegDist(15.0, 75.0);
+            std::uniform_real_distribution<double> angleDegDist(MIN_ANGLE_IN_DISTRIB, MAX_ANGLE_IN_DISTRIB);
             double angleDeg = angleDegDist(MyRand::gener);
             if (std::uniform_int_distribution<>(0, 1)(MyRand::gener) == 0)
                 angleDeg = -angleDeg;     // вверх
@@ -348,15 +308,23 @@ const Ball& Model::getBall() const {
     return ball;
 }
 
+Ball& Model::getBall() {
+    return ball; 
+}
+
 const Platform& Model::getPlatform() const {
     return platform;
+}
+
+Platform& Model::getPlatform() {
+    return platform; 
 }
 
 const std::vector<std::unique_ptr<Block>>& Model::getBlocks() const {
     return blocks;
 }
 
-const std::vector<FallingBonus>& Model::getBonuses() const {
+const std::vector<std::unique_ptr<FallingBonus>>& Model::getBonuses() const {
     return bonuses;
 }
 
@@ -366,4 +334,12 @@ int Model::getScore() const {
 
 int Model::getMisses() const {
     return misses;
+}
+
+void Model::setOneTimeFloorAvailable(bool value) {
+    oneTimeFloorAvailable = value;
+}
+
+void Model::setRandomTrajTimer(double seconds) {
+    randomTrajTimer = seconds; 
 }

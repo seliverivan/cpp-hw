@@ -1,6 +1,7 @@
 #define _USE_MATH_DEFINES
 #include <iostream>
 #include <GLFW/glfw3.h>
+#include "Constants.h"
 #include "Model.h"
 
 void drawRect(const Rect& r, float red, float green, float blue, bool outline = true) {
@@ -28,7 +29,7 @@ void drawCircle(double cx, double cy, double r, float red, float green, float bl
     glColor3f(red, green, blue);
     glBegin(GL_TRIANGLE_FAN);
     glVertex2d(cx, cy);  // центр
-    for (int i = 0; i <= 32; ++i) {
+    for (int i = 0; i <= CIRCLE_SEGMENTS; ++i) {
         double angle = 2 * M_PI * i / 32;
         double x = cx + cos(angle) * r;
         double y = cy + sin(angle) * r;
@@ -97,8 +98,8 @@ int main() {
         double now = glfwGetTime();
         double dt = now - lastTime;
         lastTime = now;
-        if (dt > 0.025) {
-            dt = 0.025;
+        if (dt > MAX_DT) {
+            dt = MAX_DT;
         }
 
         if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
@@ -128,18 +129,20 @@ int main() {
         
         Vec2 ballPos = model.getBall().getPos();
         double radius = model.getBall().getRadius();
-        if (radius < 5.0) {
-            radius = 8.0;
+        if (radius < MIN_DRAW_RADIUS) {
+            radius = DEFAULT_DRAW_RADIUS;
         }
         drawCircle(ballPos.getX(), ballPos.getY(), radius, 1.0f, 1.0f, 0.2f, true);
 
-        for (const auto& bonus : model.getBonuses()) {
-            drawRect(bonus.getRect(), 1.0f, 0.2f, 0.6f, true);
+        for (const auto& bonusPtr : model.getBonuses()) {
+            if (bonusPtr) {
+                drawRect(bonusPtr->getRect(), 1.0f, 0.2f, 0.6f, true);
+            }
         }
 
         glColor3f(1, 1, 1);
         glBegin(GL_LINE_LOOP);
-        glVertex2d(0, 0); glVertex2d(800, 0); glVertex2d(800, 600); glVertex2d(0, 600);
+        glVertex2d(0, 0); glVertex2d(WINDOW_WIDTH, 0); glVertex2d(WINDOW_WIDTH, WINDOW_HEIGHT); glVertex2d(0, WINDOW_HEIGHT);
         glEnd();
 
         glfwSwapBuffers(window);

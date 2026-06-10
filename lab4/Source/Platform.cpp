@@ -1,11 +1,12 @@
 // Platform.cpp
 #include "Platform.h"
+#include "Constants.h"
 
 Platform::Platform(double x, double y, double width, double height, double spd) {
     rect = Rect(x, y, width, height);
     speed = spd;
-    minWidth = 40;
-    maxWidth = 200;
+    minWidth = PLATFORM_MIN_WIDTH;
+    maxWidth = PLATFORM_MAX_WIDTH;
 }
 
 void Platform::moveLeft(double dt) {
@@ -21,11 +22,11 @@ void Platform::moveRight(double dt) {
 void Platform::resize(double newWidth) {
     double centerX = rect.getX() + rect.getWidth() / 2.0;
     double clamped = newWidth;
-    if (clamped < minWidth) {
-        clamped = minWidth;
+    if (clamped < PLATFORM_MIN_WIDTH) {
+        clamped = PLATFORM_MIN_WIDTH;
     }
-    if (clamped > maxWidth) {
-        clamped = maxWidth;
+    if (clamped > PLATFORM_MAX_WIDTH) {
+        clamped = PLATFORM_MAX_WIDTH;
     }
     rect.setWidth(clamped);
     rect.setX(centerX - clamped / 2.0);

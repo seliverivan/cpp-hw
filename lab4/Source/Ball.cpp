@@ -1,9 +1,10 @@
 #include "Ball.h"
+#include "Constants.h"
 
 Ball::Ball() {
     pos = Vec2(0, 0);
     vel = Vec2(0, 0);
-    radius = 8;
+    radius = BALL_DEFAULT_RADIUS;
     sticky = true;
     active = true;
 }
@@ -42,12 +43,30 @@ Vec2 Ball::getVel() const {
 double Ball::getRadius() const { 
     return radius; 
 }
+
+bool Ball::isSticky() const {
+    return sticky;
+}
+bool Ball::isActive() const {
+    return active;
+}
+
 void Ball::setPos(const Vec2& p) { 
     pos = p; 
 }
+
 void Ball::setVel(const Vec2& v) { 
     vel = v; 
 }
+
 void Ball::setRadius(double r) { 
     radius = r; 
+}
+
+void Ball::setSticky(bool s) {
+    sticky = s;
+}
+
+void Ball::setActive(bool a) {
+    active = a;
 }

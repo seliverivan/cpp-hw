@@ -19,7 +19,14 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Source\BonusFactory.cpp" />
+    <ClCompile Include="Source\BallSpeedDownBonus.cpp" />
+    <ClCompile Include="Source\BallSpeedUpBonus.cpp" />
     <ClCompile Include="External\glad\src\glad.c" />
+    <ClCompile Include="Source\OneTimeFloorBonus.cpp" />
+    <ClCompile Include="Source\PlatformSizeDownBonus.cpp" />
+    <ClCompile Include="Source\RandomTrajectoryBonus.cpp" />
+    <ClCompile Include="Source\PlatformSizeUpBonus.cpp" />
     <ClCompile Include="Source\Ball.cpp" />
     <ClCompile Include="Source\Block.cpp" />
     <ClCompile Include="Source\BonusBlock.cpp" />
@@ -32,8 +39,17 @@
     <ClCompile Include="Source\SpeedUpBlock.cpp" />
     <ClCompile Include="Source\UnbreakableBlock.cpp" />
     <ClCompile Include="Source\Vec2.cpp" />
+    <ClCompile Include="Source\StickyBonus.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\BonusFactory.h" />
+    <ClInclude Include="Source\BallSpeedDownBonus.h" />
+    <ClInclude Include="Source\BallSpeedUpBonus.h" />
+    <ClInclude Include="Source\OneTimeFloorBonus.h" />
+    <ClInclude Include="Source\PlatformSizeDownBonus.h" />
+    <ClInclude Include="Source\RandomTrajectoryBonus.h" />
+    <ClInclude Include="Source\PlatformSizeUpBonus.h" />
+    <ClInclude Include="Source\Constants.h" />
     <ClInclude Include="Source\Ball.h" />
     <ClInclude Include="Source\Block.h" />
     <ClInclude Include="Source\BonusBlock.h" />
@@ -47,6 +63,7 @@
     <ClInclude Include="Source\SpeedUpBlock.h" />
     <ClInclude Include="Source\UnbreakableBlock.h" />
     <ClInclude Include="Source\Vec2.h" />
+    <ClInclude Include="Source\StickyBonus.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

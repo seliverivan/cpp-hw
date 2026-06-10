@@ -18,7 +18,7 @@ private:
     Ball ball;
     Platform platform;
     std::vector<std::unique_ptr<Block>> blocks;
-    std::vector<FallingBonus> bonuses;
+    std::vector<std::unique_ptr<FallingBonus>> bonuses;
 
     int score;
     int misses;
@@ -33,13 +33,15 @@ public:
     void movePlatformRight(double dt);
     void launchBall();
     void spawnBonus(const Vec2& pos, BonusType type);
-    void applyBonus(BonusType type);
-
 
     const Ball& getBall() const;
     const Platform& getPlatform() const;
+    Ball& getBall();
+    Platform& getPlatform();
+    void setOneTimeFloorAvailable(bool value);
+    void setRandomTrajTimer(double seconds);
     const std::vector<std::unique_ptr<Block>>& getBlocks() const;
-    const std::vector<FallingBonus>& getBonuses() const;
+    const std::vector<std::unique_ptr<FallingBonus>>& getBonuses() const;
     int getScore() const;
     int getMisses() const;
     bool isGameOver() const;

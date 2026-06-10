@@ -2,6 +2,8 @@
 #include "Rect.h"
 #include "BonusType.h"
 
+class Model;
+
 class FallingBonus {
 private:
     Rect rect;
@@ -15,4 +17,6 @@ public:
     BonusType getType() const;
     bool isActive() const;
     void deactivate();
+
+    virtual void activate(Model& model) = 0;
 };

@@ -19,6 +19,12 @@
     <Filter Include="Файлы заголовков\Model">
       <UniqueIdentifier>{2bdf2a04-4e80-4735-9d1a-65be31e1d06e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Исходные файлы\Model\Bonuses">
+      <UniqueIdentifier>{34b3f748-4e90-42b8-98fa-0a6fd10ec6ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Model\Bonuses">
+      <UniqueIdentifier>{832c38c4-934a-4894-95fe-2b861aa65e93}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Ball.cpp">
@@ -28,9 +34,6 @@
       <Filter>Исходные файлы\Model</Filter>
     </ClCompile>
     <ClCompile Include="Source\BonusBlock.cpp">
-      <Filter>Исходные файлы\Model</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\FallingBonus.cpp">
       <Filter>Исходные файлы\Model</Filter>
     </ClCompile>
     <ClCompile Include="Source\HealthBlock.cpp">
@@ -58,7 +61,34 @@
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="Source\Source.cpp">
-      <Filter>Исходные файлы</Filter>
+      <Filter>Исходные файлы\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\FallingBonus.cpp">
+      <Filter>Исходные файлы\Model\Bonuses</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\PlatformSizeDownBonus.cpp">
+      <Filter>Исходные файлы\Model\Bonuses</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\PlatformSizeUpBonus.cpp">
+      <Filter>Исходные файлы\Model\Bonuses</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\RandomTrajectoryBonus.cpp">
+      <Filter>Исходные файлы\Model\Bonuses</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\OneTimeFloorBonus.cpp">
+      <Filter>Исходные файлы\Model\Bonuses</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\StickyBonus.cpp">
+      <Filter>Исходные файлы\Model\Bonuses</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\BallSpeedDownBonus.cpp">
+      <Filter>Исходные файлы\Model\Bonuses</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\BallSpeedUpBonus.cpp">
+      <Filter>Исходные файлы\Model\Bonuses</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\BonusFactory.cpp">
+      <Filter>Исходные файлы\Model\Bonuses</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -69,12 +99,6 @@
       <Filter>Файлы заголовков\Model</Filter>
     </ClInclude>
     <ClInclude Include="Source\BonusBlock.h">
-      <Filter>Файлы заголовков\Model</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\BonusType.h">
-      <Filter>Файлы заголовков\Model</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\FallingBonus.h">
       <Filter>Файлы заголовков\Model</Filter>
     </ClInclude>
     <ClInclude Include="Source\HealthBlock.h">
@@ -100,6 +124,39 @@
     </ClInclude>
     <ClInclude Include="Source\Vec2.h">
       <Filter>Файлы заголовков\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Constants.h">
+      <Filter>Файлы заголовков\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\RandomTrajectoryBonus.h">
+      <Filter>Файлы заголовков\Model\Bonuses</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\PlatformSizeDownBonus.h">
+      <Filter>Файлы заголовков\Model\Bonuses</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\PlatformSizeUpBonus.h">
+      <Filter>Файлы заголовков\Model\Bonuses</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\BallSpeedDownBonus.h">
+      <Filter>Файлы заголовков\Model\Bonuses</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\BallSpeedUpBonus.h">
+      <Filter>Файлы заголовков\Model\Bonuses</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\OneTimeFloorBonus.h">
+      <Filter>Файлы заголовков\Model\Bonuses</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\BonusType.h">
+      <Filter>Файлы заголовков\Model\Bonuses</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\FallingBonus.h">
+      <Filter>Файлы заголовков\Model\Bonuses</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\StickyBonus.h">
+      <Filter>Файлы заголовков\Model\Bonuses</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\BonusFactory.h">
+      <Filter>Файлы заголовков\Model\Bonuses</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
