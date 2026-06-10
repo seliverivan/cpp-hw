@@ -1,11 +1,12 @@
 #pragma once
 #include "ColorEnum.h"
-#include "BonusEnum.h"
+#include "Bonus.h"
+#include <memory>
 
 class Gem {
 private:
 	Color color;
-	Bonus bonus;
+	std::unique_ptr<BasicBonus> bonus;
 
 public:
 
@@ -13,15 +14,25 @@ public:
 
 	Gem(Color col);
 
-	Gem(Color col, Bonus bon);
+	Gem(Gem&& other);
+
+	Gem& operator=(Gem&& other);
+
+	Gem(const Gem&) = delete;
+
+	Gem& operator=(const Gem&) = delete;
+
+	Gem(Color col, std::unique_ptr<BasicBonus> bon);
 
 	void setColor(Color col);
 
-	void setBonus(Bonus bon);
+	void setBonus(std::unique_ptr<BasicBonus> bon);
 
-	Color getColor();
+	Color getColor() const;
 
-	Bonus getBonus();
+	BasicBonus* getBonus() const;
+
+	bool hasBonus() const;
 
 	~Gem() = default;
 };

@@ -23,13 +23,20 @@
     <ClCompile Include="Source\Board.cpp" />
     <ClCompile Include="Source\Gem.cpp" />
     <ClCompile Include="Source\main.cpp" />
+    <ClCompile Include="Source\Bonus.cpp" />
+    <ClCompile Include="Source\BombBonus.cpp" />
+    <ClCompile Include="Source\ColorBonus.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Board.h" />
+    <ClInclude Include="Source\Bonus.h" />
     <ClInclude Include="Source\BonusEnum.h" />
     <ClInclude Include="Source\ColorEnum.h" />
     <ClInclude Include="Source\Gem.h" />
     <ClInclude Include="Source\MyRand.h" />
+    <ClInclude Include="Source\BasicBonus.h" />
+    <ClInclude Include="Source\BombBonus.h" />
+    <ClInclude Include="Source\ColorBonus.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

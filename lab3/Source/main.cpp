@@ -3,9 +3,9 @@
 #include <iostream>
 #include "Board.h"
 
-int g_windowSize = 600; 
-int g_cellSize = 75;      
-Board board(8);           
+int g_windowSize = 600;
+int g_cellSize = 75;
+Board board(8);
 
 void setColor(Color c) {
     switch (c) {
@@ -25,7 +25,7 @@ void render(const Board& board) {
     for (int r = 0; r < size; ++r) {
         for (int c = 0; c < size; ++c) {
             int pos = r * size + c;
-            Gem gem = board.getGem(pos);
+            const Gem& gem = board.getGem(pos);
             if (gem.getColor() == Color::Empty) continue;
 
             int x = c * g_cellSize;
@@ -39,12 +39,14 @@ void render(const Board& board) {
             glVertex2i(x, y + g_cellSize);
             glEnd();
 
-            if (gem.getBonus() != Bonus::NoBonus) {
+            if (gem.hasBonus()) {
                 float cx = x + g_cellSize / 2.0f;
                 float cy = y + g_cellSize / 2.0f;
                 float r = g_cellSize * 0.25f;
 
-                switch (gem.getBonus()) {
+                Bonus bonusType = gem.getBonus()->getType();
+
+                switch (bonusType) {
                 case Bonus::Bomb: {
                     glColor3f(0.1f, 0.1f, 0.1f);
                     glBegin(GL_TRIANGLE_FAN);
@@ -132,7 +134,7 @@ int main() {
         boardSize = 15;
     }
 
-    g_cellSize = 600 / boardSize;  
+    g_cellSize = 600 / boardSize;
 
     if (g_cellSize > 80) {
         g_cellSize = 80;
@@ -142,7 +144,6 @@ int main() {
     }
 
     g_windowSize = g_cellSize * boardSize;
-
 
     board = Board(boardSize);
 

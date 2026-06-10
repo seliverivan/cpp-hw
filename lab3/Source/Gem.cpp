@@ -2,31 +2,48 @@
 
 Gem::Gem() {
 	color = Color::Empty;
-	bonus = Bonus::NoBonus;
+	bonus = nullptr;
 }
 
 Gem::Gem(Color col) {
 	color = Color(col);
-	bonus = Bonus(Bonus::NoBonus);
+	bonus = nullptr;
 };
 
-Gem::Gem(Color col, Bonus bon){
+Gem::Gem(Color col, std::unique_ptr<BasicBonus> bon){
 	color = Color(col);
-	bonus = Bonus(bon);
+	bonus = std::move(bon);
 };
 
 void Gem::setColor(Color col) {
 	color = col;
 };
 
-void Gem::setBonus(Bonus bon) {
-	bonus = bon;
+void Gem::setBonus(std::unique_ptr<BasicBonus> bon) {
+	bonus = std::move(bon);
 };
 
-Color Gem::getColor() {
+Color Gem::getColor() const{
 	return color;
 };
 
-Bonus Gem::getBonus() {
-	return bonus;
+BasicBonus* Gem::getBonus() const{
+	return bonus.get();
 };
+
+bool Gem::hasBonus() const {
+	return bonus != nullptr;
+}
+
+Gem::Gem(Gem&& other) {
+	color = other.color;
+	bonus = std::move(other.bonus);
+}
+
+Gem& Gem::operator=(Gem&& other){
+	if (this != &other) {
+		color = other.color;
+		bonus = std::move(other.bonus);
+	}
+	return *this;
+}

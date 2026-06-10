@@ -2,7 +2,6 @@
 #include "vector"
 #include "set"
 #include "Gem.h"
-
 class Board
 {
 private:
@@ -14,8 +13,6 @@ private:
 
 	void fillBoard();
 
-	bool checkGemMatch(int pos);
-
 	std::set<int> activateBonus(int GemPos);
 
 	void deleteGems(const std::set<int>& positions);
@@ -26,27 +23,37 @@ private:
 
 	bool trySwap(int posOfSenond);
 
-	int getRow(int pos);
-
-	int getCol(int pos);
-
-	int fromCordToPos(int row, int col);
-
-	bool areNeighbors(int p1, int p2);
-
 public:
 	
 	Board(int n);
+
+	Board(Board&&) = default;
+
+	Board& operator=(Board&&) = default;
+
+	Board(const Board&) = delete;
+
+	Board& operator=(const Board&) = delete;
+
+	int fromCordToPos(int row, int col) const;
+
+	bool areNeighbors(int p1, int p2) const;
 
 	int getSize() const;
 
 	int getSelected() const;
 
-	Gem getGem(int pos) const;
+	const Gem& getGem(int pos) const;
 
 	void setSize(int n);
 
 	void selectCell(int pos);
+
+	int getRow(int pos) const;
+
+	int getCol(int pos) const;
+
+	std::vector<Gem>& getField();
 
 	~Board() = default;
 };
